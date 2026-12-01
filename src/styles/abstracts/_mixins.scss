@@ -1,0 +1,19 @@
+@use 'variables' as v;
+
+@mixin respond-tablet {
+  @media (max-width: v.$bp-tablet) {
+    @content;
+  }
+}
+
+@mixin respond-mobile {
+  @media (max-width: v.$bp-mobile) {
+    @content;
+  }
+}
+
+@mixin respond-sm {
+  @media (max-width: v.$bp-sm) {
+    @content;
+  }
+}

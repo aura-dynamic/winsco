@@ -1,0 +1,41 @@
+// Compile-time design tokens — single source of truth for WINSCO
+
+// Brand palette
+$blue: #168cc5;
+$blue-deep: #1e6a94; // Adjusted from #2479A8 for WCAG 2.2 AA contrast
+$blue-dark: #0e2a3d;
+$blue-light: #7fc4e8;
+$red: #d90c20;
+$red-hover: #b00a1b;
+$graphite: #424242;
+$ink: #171c22;
+$tint: #f4f6f8;
+$line: #e3e8ec;
+$line-dark: #2a323b;
+$muted: #57636f; // Adjusted from #687582 for WCAG 2.2 AA contrast
+$muted-light: #9fb0bc;
+$white: #ffffff;
+$success: #1b7a43;
+
+// Font stacks
+$font-en: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+$font-ar: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+
+// Spacing scale
+$space-1: 0.5rem;
+$space-2: 1rem;
+$space-3: 1.5rem;
+$space-4: 2rem;
+$space-5: 3rem;
+$space-6: 4.5rem;
+$space-7: 7rem;
+
+// Layout & motion
+$container: 1200px;
+$radius: 2px;
+$transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+
+// Breakpoints
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+$bp-sm: 560px;

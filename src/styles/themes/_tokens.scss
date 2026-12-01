@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as v;
+
+:root {
+  --blue: #{v.$blue};
+  --blue-deep: #{v.$blue-deep};
+  --blue-dark: #{v.$blue-dark};
+  --red: #{v.$red};
+  --graphite: #{v.$graphite};
+  --ink: #{v.$ink};
+  --tint: #{v.$tint};
+  --line: #{v.$line};
+  --line-dark: #{v.$line-dark};
+  --muted: #{v.$muted};
+  --muted-light: #{v.$muted-light};
+  --white: #{v.$white};
+
+  --font-en: #{v.$font-en};
+  --font-ar: #{v.$font-ar};
+
+  --space-1: #{v.$space-1};
+  --space-2: #{v.$space-2};
+  --space-3: #{v.$space-3};
+  --space-4: #{v.$space-4};
+  --space-5: #{v.$space-5};
+  --space-6: #{v.$space-6};
+  --space-7: #{v.$space-7};
+
+  --container: #{v.$container};
+  --radius: #{v.$radius};
+  --transition: #{v.$transition};
+}

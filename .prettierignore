@@ -1,0 +1,12 @@
+# Build & cache outputs
+dist/
+.angular/
+coverage/
+out-tsc/
+
+# Dependencies & lockfile
+node_modules/
+package-lock.json
+
+# Static assets
+public/assets/

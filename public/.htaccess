@@ -1,0 +1,56 @@
+DirectoryIndex index.html
+DirectorySlash On
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+# Modern asset MIME types (required on some shared Apache setups)
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Gzip compression for text-based static assets
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Cache-Control headers
+<IfModule mod_headers.c>
+  # Fingerprinted Angular bundles (JS & CSS)
+  <FilesMatch "^(main|chunk|styles)-[A-Za-z0-9_-]+\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Self-hosted WOFF2 fonts & local images
+  <FilesMatch "\.(woff2|avif|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # Prerendered HTML & crawl files
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect root / to /en/ with HTTP 301
+  RewriteRule ^$ /en/ [R=301,L]
+
+  # Enforce trailing slash on existing prerendered directories
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+  # Serve existing files and prerendered route directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Let Apache return HTTP 404 for unknown routes (handled by ErrorDocument 404)
+  RewriteRule ^ - [R=404,L]
+</IfModule>
