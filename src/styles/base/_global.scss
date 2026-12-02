@@ -19,6 +19,8 @@ app-floating-whatsapp {
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
+  max-width: 100%;
   background: var(--white);
   border-bottom: 1px solid var(--line);
 }
@@ -28,6 +30,7 @@ app-floating-whatsapp {
   align-items: center;
   gap: var(--space-4);
   height: calc(var(--header-height) - 1px);
+  min-inline-size: 0;
 }
 
 .brand {
@@ -216,7 +219,6 @@ app-floating-whatsapp {
 .nav-toggle span::after {
   content: '';
   position: absolute;
-  left: 11px;
   width: 20px;
   height: 2px;
   background: var(--ink);
@@ -224,7 +226,13 @@ app-floating-whatsapp {
 }
 
 .nav-toggle span {
+  left: 11px;
   top: 19px;
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+  left: 0;
 }
 
 .nav-toggle span::before {
@@ -1033,6 +1041,8 @@ app-floating-whatsapp {
   background: var(--ink);
   color: #c9d4dc;
   padding: var(--space-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-card h2,
@@ -1428,7 +1438,7 @@ html[dir='rtl'] .region li::before {
   .split,
   .cats,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cat-feature {
     min-height: 380px;
@@ -1467,12 +1477,15 @@ html[dir='rtl'] .region li::before {
   }
   .main-nav {
     position: absolute;
-    top: 76px;
+    top: 100%;
     inset-inline: 0;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
     background: var(--white);
     border-bottom: 1px solid var(--line);
     display: none;
+    overflow-x: clip;
     box-shadow: 0 20px 40px rgba(14, 42, 61, 0.12);
   }
   .main-nav.is-open {
@@ -1481,11 +1494,15 @@ html[dir='rtl'] .region li::before {
   .main-nav ul {
     flex-direction: column;
     gap: 0;
+    width: 100%;
+    max-width: 100%;
+    min-inline-size: 0;
     padding: var(--space-1) var(--space-3) var(--space-2);
   }
   .main-nav a {
     padding-block: 12px;
     border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
   }
   .main-nav a::after {
     display: none;
@@ -1518,13 +1535,13 @@ html[dir='rtl'] .region li::before {
     justify-self: start;
   }
   .form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .location-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cap-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .wa-fab {
     width: 46px;
