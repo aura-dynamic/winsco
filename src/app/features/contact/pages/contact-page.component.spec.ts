@@ -202,4 +202,26 @@ describe('ContactPageComponent', () => {
     req.flush({ success: true });
     httpMock.verify();
   });
+
+  it('displays WhatsApp as a separate localized channel while preserving telephone and email', () => {
+    const { fixture, langService } = setup();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const tel = el.querySelector<HTMLAnchorElement>('a[href="tel:+218911111017"]');
+    const email = el.querySelector<HTMLAnchorElement>('a[href="mailto:winsco.infos@winsco.ly"]');
+    const wa = el.querySelector<HTMLAnchorElement>('a[href="https://wa.me/218915006777"]');
+
+    expect(tel?.textContent?.trim()).toBe('+218 91 111 10 17');
+    expect(email?.textContent?.trim()).toBe('winsco.infos@winsco.ly');
+    expect(wa?.textContent?.trim()).toBe('+218 91 500 6777');
+    expect(wa?.target).toBe('_blank');
+    expect(wa?.rel).toContain('noopener');
+    expect(wa?.rel).toContain('noreferrer');
+    expect(wa?.closest('li')?.querySelector('strong')?.textContent?.trim()).toBe('WhatsApp');
+    expect(el.textContent).not.toContain('available on request');
+
+    langService.lang.set('ar');
+    fixture.detectChanges();
+    expect(wa?.closest('li')?.querySelector('strong')?.textContent?.trim()).toBe('واتساب');
+  });
 });

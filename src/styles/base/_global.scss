@@ -2,7 +2,9 @@
 @use '../abstracts/mixins' as m;
 
 /* Angular wrapper utilities ------------------------------------------------ */
-app-header {
+app-header,
+app-channel-icon,
+app-floating-whatsapp {
   display: contents;
 }
 
@@ -25,7 +27,7 @@ app-header {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: 76px;
+  height: calc(var(--header-height) - 1px);
 }
 
 .brand {
@@ -142,8 +144,18 @@ app-header {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
+  text-align: center;
   text-transform: uppercase;
   transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
 }
 
 .btn--primary {
@@ -369,6 +381,23 @@ app-header {
   margin-bottom: var(--space-2);
 }
 
+.section-head--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  max-width: none;
+  flex-wrap: wrap;
+}
+
+.section-head--split .text-link {
+  margin-top: 0;
+}
+
+.section-cta-row {
+  margin-top: var(--space-3);
+}
+
 /* Split / intro ------------------------------------------------------------ */
 .split {
   display: grid;
@@ -451,6 +480,14 @@ app-header {
 
 .text-link:hover svg {
   transform: translateX(4px);
+}
+
+.section--dark .text-link {
+  color: v.$blue-light;
+}
+
+.section--dark .text-link:hover {
+  color: var(--white);
 }
 
 .pull-quote {
@@ -665,6 +702,27 @@ app-header {
   font-weight: 600;
 }
 
+.section:not(.section--dark) .creds {
+  border-top-color: var(--line);
+}
+
+.section:not(.section--dark) .cred {
+  padding: var(--space-2) var(--space-1);
+  border-bottom-color: var(--line);
+}
+
+.section:not(.section--dark) .cred__label {
+  color: var(--muted);
+}
+
+.section:not(.section--dark) .cred__value {
+  color: var(--ink);
+}
+
+.section:not(.section--dark) .cred__value strong {
+  color: var(--blue-deep);
+}
+
 .regions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -735,6 +793,81 @@ app-header {
   color: var(--muted);
 }
 
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.cap-card {
+  background: var(--tint);
+  border-top: 3px solid var(--blue);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+.cap-card:hover {
+  background: #ebf0f4;
+  box-shadow: 0 10px 26px rgba(14, 42, 61, 0.08);
+}
+
+.cap-card h3 {
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.cap-card p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.cap-card__std {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--blue-deep);
+  border: 1px solid #bfd9e8;
+  background: var(--white);
+  padding: 4px 9px;
+}
+
+.std-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.std-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--blue-deep);
+  background: var(--white);
+  border: 1px solid #bfd9e8;
+  border-radius: var(--radius);
+  padding: 8px 14px;
+}
+
+.qual-callout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.qual-callout__body {
+  max-width: 64ch;
+}
+
+.qual-callout__body h2 {
+  margin-bottom: var(--space-2);
+}
+
 /* CTA band & footer -------------------------------------------------------- */
 .cta-band {
   background: linear-gradient(90deg, var(--blue-dark), #123a55);
@@ -776,6 +909,7 @@ app-header {
   background: var(--ink);
   color: var(--muted-light);
   font-size: 0.9375rem;
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-grid {
@@ -852,6 +986,28 @@ app-header {
   font-size: 0.8125rem;
 }
 
+.footer-bottom__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  row-gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.footer-credit {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-light);
+}
+
+.site-footer .footer-credit__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
 .footer-bottom .lang-switch {
   border-color: var(--line-dark);
 }
@@ -921,10 +1077,44 @@ app-header {
   color: var(--white);
 }
 
-.contact-alt {
-  margin-top: var(--space-2);
-  font-size: 0.8125rem;
-  color: var(--muted-light);
+/* Floating WhatsApp button ------------------------------------------------- */
+.wa-fab {
+  position: fixed;
+  inset-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: calc(1.25rem + env(safe-area-inset-right, 0px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: v.$success;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(14, 42, 61, 0.24);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.wa-fab:hover {
+  background: #145e33;
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(14, 42, 61, 0.3);
+}
+
+.wa-fab:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+html[dir='rtl'] .wa-fab {
+  inset-inline-end: calc(1.25rem + env(safe-area-inset-left, 0px));
+}
+
+@media (forced-colors: active) {
+  .wa-fab {
+    border: 2px solid currentColor;
+  }
 }
 
 .form {
@@ -1101,6 +1291,7 @@ app-header {
   padding: var(--space-4) var(--space-1);
   border-bottom: 1px solid var(--line);
   align-items: start;
+  scroll-margin-top: calc(var(--header-height) + var(--space-2));
 }
 
 .svc-detail__num {
@@ -1200,7 +1391,10 @@ html[dir='rtl'] .field label,
 html[dir='rtl'] .breadcrumb,
 html[dir='rtl'] .cred__label,
 html[dir='rtl'] .svc-row__std,
-html[dir='rtl'] .svc-tag {
+html[dir='rtl'] .svc-tag,
+html[dir='rtl'] .cap-card__std,
+html[dir='rtl'] .std-pill,
+html[dir='rtl'] .section-head--split .text-link {
   letter-spacing: 0;
 }
 
@@ -1209,10 +1403,12 @@ html[dir='rtl'] h2 {
   letter-spacing: 0;
 }
 
+html[dir='rtl'] .btn:hover svg,
 html[dir='rtl'] .text-link:hover svg {
   transform: translateX(-4px) scaleX(-1);
 }
 
+html[dir='rtl'] .btn svg,
 html[dir='rtl'] .text-link svg,
 html[dir='rtl'] .svc-row__arrow {
   transform: scaleX(-1);
@@ -1259,6 +1455,9 @@ html[dir='rtl'] .region li::before {
   :root {
     --space-7: 4.5rem;
     --space-6: 3rem;
+  }
+  .header-inner {
+    justify-content: space-between;
   }
   .brand img {
     height: 44px;
@@ -1323,6 +1522,18 @@ html[dir='rtl'] .region li::before {
   }
   .location-panel {
     grid-template-columns: 1fr;
+  }
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+  .wa-fab {
+    width: 46px;
+    height: 46px;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  }
+  html[dir='rtl'] .wa-fab {
+    inset-inline-end: calc(1rem + env(safe-area-inset-left, 0px));
   }
 }
 

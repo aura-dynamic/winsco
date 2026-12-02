@@ -124,23 +124,15 @@ import { CtaBandComponent } from '../../../shared/components/cta-band/cta-band.c
     </section>
 
     <section class="section section--dark">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">{{ c().credentials.eyebrow }}</p>
-          <h2>{{ c().credentials.title }}</h2>
-          <p class="lede">{{ c().credentials.lede }}</p>
+      <div class="container qual-callout">
+        <div class="qual-callout__body">
+          <p class="eyebrow">{{ c().qualifications.eyebrow }}</p>
+          <h2>{{ c().qualifications.title }}</h2>
+          <p>{{ c().qualifications.text }}</p>
         </div>
-        <div class="creds">
-          @for (cred of c().credentials.items; track cred.num) {
-            <div class="cred">
-              <span class="cred__num">{{ cred.num }}</span>
-              <span class="cred__label">{{ cred.label }}</span>
-              <span class="cred__value">
-                {{ cred.prefix }}<strong>{{ cred.strong }}</strong>{{ cred.suffix ?? '' }}
-              </span>
-            </div>
-          }
-        </div>
+        <a class="btn btn--ghost" [routerLink]="['/', lang(), 'quality-standards']">
+          {{ c().qualifications.linkLabel }}
+        </a>
       </div>
     </section>
 

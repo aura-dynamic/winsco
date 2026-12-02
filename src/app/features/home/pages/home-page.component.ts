@@ -168,8 +168,8 @@ import { CtaBandComponent } from '../../../shared/components/cta-band/cta-band.c
             </div>
           </a>
           <div class="cat-stack">
-            @for (card of c().servicesOverview.cards; track card.fragment) {
-              <a class="cat-card" [routerLink]="['/', lang(), 'services']" [fragment]="card.fragment">
+            @for (card of c().servicesOverview.cards; track card.title) {
+              <a class="cat-card" [routerLink]="['/', lang(), 'services']">
                 <h3>{{ card.title }}</h3>
                 <p>{{ card.desc }}</p>
                 <span class="text-link" style="margin-top:12px">
@@ -187,51 +187,42 @@ import { CtaBandComponent } from '../../../shared/components/cta-band/cta-band.c
 
     <section class="section">
       <div class="container">
-        <div
-          class="section-head"
-          style="display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;max-width:none"
-        >
+        <div class="section-head section-head--split">
           <div style="max-width:640px">
-            <p class="eyebrow">{{ c().catalogue.eyebrow }}</p>
-            <h2>{{ c().catalogue.title }}</h2>
+            <p class="eyebrow">{{ c().capabilities.eyebrow }}</p>
+            <h2>{{ c().capabilities.title }}</h2>
+            <p class="lede">{{ c().capabilities.lede }}</p>
           </div>
-          <a class="text-link" [routerLink]="['/', lang(), 'services']">
-            {{ c().catalogue.viewAll }}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <a class="btn btn--ghost-dark" [routerLink]="['/', lang(), 'services']">
+            {{ c().capabilities.viewAll }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
         </div>
-        <div class="svc-index">
-          @for (item of c().catalogue.items; track item.num) {
-            <a class="svc-row" [routerLink]="['/', lang(), 'services']" [fragment]="item.fragment">
-              <span class="svc-row__num">{{ item.num }}</span>
-              <span class="svc-row__title">{{ item.title }}</span>
+        <div class="cap-grid">
+          @for (item of c().capabilities.items; track item.fragment) {
+            <a class="cap-card" [routerLink]="['/', lang(), 'services']" [fragment]="item.fragment">
               @if (item.std) {
-                <span class="svc-row__std">{{ item.std }}</span>
-              } @else {
-                <span class="svc-row__std" style="visibility:hidden">—</span>
+                <span class="cap-card__std">{{ item.std }}</span>
               }
-              <span class="svc-row__arrow">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
             </a>
           }
         </div>
       </div>
     </section>
 
-    <section class="section section--dark">
+    <section class="section section--tint">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">{{ c().credentials.eyebrow }}</p>
-          <h2>{{ c().credentials.title }}</h2>
-          <p class="lede">{{ c().credentials.lede }}</p>
+          <p class="eyebrow">{{ c().trustPoints.eyebrow }}</p>
+          <h2>{{ c().trustPoints.title }}</h2>
+          <p class="lede">{{ c().trustPoints.lede }}</p>
         </div>
         <div class="creds">
-          @for (cred of c().credentials.items; track cred.num) {
+          @for (cred of c().trustPoints.items; track cred.num) {
             <div class="cred">
               <span class="cred__num">{{ cred.num }}</span>
               <span class="cred__label">{{ cred.label }}</span>
@@ -240,6 +231,14 @@ import { CtaBandComponent } from '../../../shared/components/cta-band/cta-band.c
               </span>
             </div>
           }
+        </div>
+        <div class="section-cta-row">
+          <a class="btn btn--ghost-dark" [routerLink]="['/', lang(), 'quality-standards']">
+            {{ c().trustPoints.linkLabel }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
@@ -270,29 +269,22 @@ import { CtaBandComponent } from '../../../shared/components/cta-band/cta-band.c
     <section class="section section--tint">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">{{ c().standards.eyebrow }}</p>
-          <h2>{{ c().standards.title }}</h2>
-          <p class="lede">{{ c().standards.lede }}</p>
+          <p class="eyebrow">{{ c().standardsOverview.eyebrow }}</p>
+          <h2>{{ c().standardsOverview.title }}</h2>
+          <p class="lede">{{ c().standardsOverview.lede }}</p>
         </div>
-        <div class="standards">
-          <div class="std-row" style="border-bottom:2px solid var(--ink)">
-            <span class="std-row__code">{{ c().standards.colCode }}</span>
-            <div
-              class="std-row__name"
-              style="font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)"
-            >
-              {{ c().standards.colContext }}
-            </div>
-          </div>
-          @for (row of c().standards.rows; track row.code) {
-            <div class="std-row">
-              <span class="std-row__code">{{ row.code }}</span>
-              <div>
-                <div class="std-row__name">{{ row.name }}</div>
-                <div class="std-row__ctx">{{ row.ctx }}</div>
-              </div>
-            </div>
+        <div class="std-pills" role="list">
+          @for (tag of c().standardsOverview.tags; track tag) {
+            <span class="std-pill" role="listitem">{{ tag }}</span>
           }
+        </div>
+        <div class="section-cta-row">
+          <a class="btn btn--ghost-dark" [routerLink]="['/', lang(), 'quality-standards']">
+            {{ c().standardsOverview.linkLabel }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

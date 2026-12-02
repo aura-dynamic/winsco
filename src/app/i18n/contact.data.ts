@@ -11,12 +11,13 @@ export interface ContactContent {
   info: {
     heading: string;
     telLabel: string;
+    whatsappLabel: string;
+    whatsappAria: string;
     emailLabel: string;
     addressLabel: string;
     addressValue: string;
     companyLabel: string;
     companyValue: string;
-    whatsappNote: string;
   };
   form: {
     eyebrow: string;
@@ -66,12 +67,13 @@ export const CONTACT_CONTENT: Record<Lang, ContactContent> = {
     info: {
       heading: 'Contact Information',
       telLabel: 'Telephone',
+      whatsappLabel: 'WhatsApp',
+      whatsappAria: 'WhatsApp +218 91 500 6777',
       emailLabel: 'Email',
       addressLabel: 'Address',
       addressValue: 'Gargaresh Road, km 7, Tripoli, Libya',
       companyLabel: 'Company',
       companyValue: 'WINSCO (Worthy Inspection Company)',
-      whatsappNote: 'WhatsApp available on request via telephone.',
     },
     form: {
       eyebrow: 'Send an Enquiry',
@@ -133,12 +135,13 @@ export const CONTACT_CONTENT: Record<Lang, ContactContent> = {
     info: {
       heading: 'معلومات التواصل',
       telLabel: 'الهاتف',
+      whatsappLabel: 'واتساب',
+      whatsappAria: 'واتساب \u2066+218 91 500 6777\u2069',
       emailLabel: 'البريد الإلكتروني',
       addressLabel: 'العنوان',
       addressValue: 'طريق قرقارش، الكيلومتر 7، طرابلس، ليبيا',
       companyLabel: 'الشركة',
       companyValue: 'WINSCO (Worthy Inspection Company)',
-      whatsappNote: 'واتساب متاح عند الطلب عبر الهاتف.',
     },
     form: {
       eyebrow: 'أرسل استفسارك',

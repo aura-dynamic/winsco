@@ -15,7 +15,13 @@ export interface LayoutContent {
   servicesLinks: { label: string; fragment: string }[];
   contactHeading: string;
   address: string;
+  whatsappLabel: string;
+  facebookLabel: string;
+  facebookAria: string;
+  whatsappFabLabel: string;
+  whatsappFabTitle: string;
   copyright: string;
+  developedByPrefix: string;
 }
 
 export const LAYOUT_CONTENT: Record<Lang, LayoutContent> = {
@@ -41,7 +47,13 @@ export const LAYOUT_CONTENT: Record<Lang, LayoutContent> = {
     ],
     contactHeading: 'Contact',
     address: 'Gargaresh Road, km 7, Tripoli, Libya',
+    whatsappLabel: 'WhatsApp',
+    facebookLabel: 'Facebook',
+    facebookAria: 'Facebook: WINSCO official page',
+    whatsappFabLabel: 'Chat with WINSCO on WhatsApp',
+    whatsappFabTitle: 'WhatsApp (+218 91 500 6777)',
     copyright: 'WINSCO (Worthy Inspection Company). All rights reserved.',
+    developedByPrefix: 'Developed by',
   },
   ar: {
     nav: [
@@ -65,6 +77,12 @@ export const LAYOUT_CONTENT: Record<Lang, LayoutContent> = {
     ],
     contactHeading: 'التواصل',
     address: 'طريق قرقارش، الكيلومتر 7، طرابلس، ليبيا',
+    whatsappLabel: 'واتساب',
+    facebookLabel: 'فيسبوك',
+    facebookAria: 'فيسبوك: صفحة وينسكو الرسمية',
+    whatsappFabLabel: 'تواصل مع وينسكو عبر واتساب',
+    whatsappFabTitle: 'واتساب (\u2066+218 91 500 6777\u2069)',
     copyright: 'وينسكو (شركة التفتيش الجديرة). جميع الحقوق محفوظة.',
+    developedByPrefix: 'تطوير',
   },
 };

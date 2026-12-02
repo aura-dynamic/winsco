@@ -30,18 +30,20 @@ export interface HomeContent {
     title: string;
     lede: string;
     feature: { imgSrc: string; imgAlt: string; title: string; desc: string; cta: string };
-    cards: { fragment: string; title: string; desc: string; cta: string }[];
+    cards: { title: string; desc: string; cta: string }[];
   };
-  catalogue: {
-    eyebrow: string;
-    title: string;
-    viewAll: string;
-    items: { num: string; title: string; std?: string; fragment: string }[];
-  };
-  credentials: {
+  capabilities: {
     eyebrow: string;
     title: string;
     lede: string;
+    viewAll: string;
+    items: { title: string; std?: string; desc: string; fragment: string }[];
+  };
+  trustPoints: {
+    eyebrow: string;
+    title: string;
+    lede: string;
+    linkLabel: string;
     items: { num: string; label: string; prefix: string; strong: string; suffix?: string }[];
   };
   international: {
@@ -51,13 +53,12 @@ export interface HomeContent {
     regions: { name: string; countries: string[] }[];
     note: string;
   };
-  standards: {
+  standardsOverview: {
     eyebrow: string;
     title: string;
     lede: string;
-    colCode: string;
-    colContext: string;
-    rows: { code: string; name: string; ctx: string }[];
+    tags: string[];
+    linkLabel: string;
   };
   cta: { title: string; subtitle: string; buttonLabel: string };
 }
@@ -91,7 +92,8 @@ export const HOME_CONTENT: Record<Lang, HomeContent> = {
         'WINSCO (Worthy Inspection Company) is an independent inspection and testing services company based in Tripoli, Libya. Our experienced inspection professionals support oilfield operations through specialized inspection, testing and engineering services.',
         'Our inspection staff brings between 15 and 25 years of experience and is qualified and certified by a third-party certifying company in all phases of inspection, in accordance with ASNT-NDT Levels I, II and III and API specifications.',
       ],
-      quote: 'WINSCO is a totally independent inspection & testing services company, without conflict of interest.',
+      quote:
+        'WINSCO is a totally independent inspection & testing services company, without conflict of interest.',
       cite: 'WINSCO Company Positioning',
       linkLabel: 'About Us',
       imgSrc: 'assets/images/rig-inspection.webp',
@@ -112,81 +114,107 @@ export const HOME_CONTENT: Record<Lang, HomeContent> = {
       },
       cards: [
         {
-          fragment: 'svc_staff',
           title: 'Staffing',
           desc: 'Qualified inspection and technical personnel for field operations.',
           cta: 'Enquire',
         },
         {
-          fragment: 'svc_log',
           title: 'Logistics',
           desc: 'Logistics support for inspection and field service activities.',
           cta: 'Enquire',
         },
       ],
     },
-    catalogue: {
-      eyebrow: 'Quality & Standards',
-      title: 'Technical Service Catalogue',
-      viewAll: 'View full catalogue',
+    capabilities: {
+      eyebrow: 'Core Inspection Capabilities',
+      title: 'Inspection Disciplines Overview',
+      lede: "Selected disciplines within WINSCO's wider technical service offering across ten specialized categories. Visit the Services page to view the complete catalogue.",
+      viewAll: 'Explore All 10 Services',
       items: [
-        { num: '01', title: 'Non-Destructive Testing (NDT)', fragment: 'ndt' },
-        { num: '02', title: 'Reception & Construction Monitoring', fragment: 'recept' },
-        { num: '03', title: 'Integrity & Inspection Engineering', fragment: 'integ' },
-        { num: '04', title: 'Laboratory Testing', fragment: 'lab' },
-        { num: '05', title: 'Third Party Mill Surveillance', fragment: 'mill' },
-        { num: '06', title: 'Rig Component Inspection Services', fragment: 'rig' },
-        { num: '07', title: 'Drilling & Completion Equipment Inspection', std: 'API RP 7G', fragment: 'drill' },
-        { num: '08', title: 'Tubing & Casing Inspection (OCTG)', std: 'API 5CT', fragment: 'octg' },
-        { num: '09', title: 'Handling & Hoisting Equipment', std: 'API 8A · 8B · 8C · 7K · 7L', fragment: 'hoist' },
-        { num: '10', title: 'Calibration & Verification of Measuring and Control Instruments', fragment: 'calib' },
+        {
+          title: 'Non-Destructive Testing (NDT)',
+          std: 'ASNT-NDT L1 · L2 · L3',
+          desc: 'Equipment and component testing performed by third-party certified NDT personnel.',
+          fragment: 'ndt',
+        },
+        {
+          title: 'Drilling & Completion Equipment Inspection',
+          std: 'API RP 7G · DS-1 · NS-2',
+          desc: 'Inspection of drilling and completion tools and tubulars against industry specifications.',
+          fragment: 'drill',
+        },
+        {
+          title: 'Tubing & Casing Inspection (OCTG)',
+          std: 'API 5CT',
+          desc: 'Specialized OCTG tubing and casing inspection for field and yard operations.',
+          fragment: 'octg',
+        },
+        {
+          title: 'Handling, Hoisting & Rig Components',
+          std: 'API 8A · 8B · 8C · 7K · 7L · OEM',
+          desc: 'Inspection of lifting, handling, hoisting equipment and rig components, alongside calibration and laboratory support.',
+          fragment: 'hoist',
+        },
       ],
     },
-    credentials: {
+    trustPoints: {
       eyebrow: 'Experience & Expertise',
       title: 'Qualified People. Proven Practice.',
-      lede: 'The strength of WINSCO lies in the experience and qualification of its inspection professionals.',
+      lede: 'Core commitments behind every inspection assignment.',
+      linkLabel: 'View Quality & Standards',
       items: [
-        { num: '01', label: 'Staff Experience', prefix: 'Between ', strong: '15 and 25 years', suffix: ' of inspection experience' },
-        { num: '02', label: 'Personnel Certification', prefix: 'Qualified & certified in all phases of inspection per ', strong: 'ASNT-NDT Level I, II & III' },
-        { num: '03', label: 'API Specifications', prefix: 'Inspection performed ', strong: 'in accordance with API specifications' },
-        { num: '04', label: 'Drilling Equipment', prefix: 'Qualified to perform inspection per ', strong: 'API DS-1 & NS-2' },
-        { num: '05', label: 'Independence', prefix: 'A totally independent inspection & testing company, ', strong: 'without conflict of interest' },
-        { num: '06', label: 'Availability', prefix: 'High-quality service, ', strong: '24 hours of every day', suffix: ', with modern technical equipment' },
+        {
+          num: '01',
+          label: 'Staff Experience',
+          prefix: 'Between ',
+          strong: '15 and 25 years',
+          suffix: ' of inspection experience',
+        },
+        {
+          num: '02',
+          label: 'Third-Party Certification',
+          prefix: 'Qualified and certified in all phases of inspection per ',
+          strong: 'ASNT-NDT Levels I, II & III',
+        },
+        {
+          num: '03',
+          label: 'Total Independence',
+          prefix: 'A totally independent inspection & testing company, ',
+          strong: 'without conflict of interest',
+        },
       ],
     },
     international: {
       eyebrow: 'International Experience',
       title: 'Experience Beyond Borders',
-      lede: 'Our engineers have contributed to projects and operations across multiple countries and regions.',
+      lede: 'Countries where WINSCO engineers have contributed to oilfield projects with companies worldwide, presented as individual team experience rather than branch locations.',
       regions: [
         { name: 'Africa', countries: ['Tunisia', 'Algeria', 'Libya', 'Mauritania', 'Egypt'] },
         { name: 'Europe', countries: ['France', 'Italy', 'Germany', 'Belgium', 'United Kingdom'] },
         { name: 'Asia', countries: ['China'] },
         { name: 'Americas', countries: ['Mexico', 'Argentina'] },
       ],
-      note: 'Countries where WINSCO engineers have worked with companies worldwide, presented as professional experience rather than branch locations.',
+      note: 'Countries listed represent prior professional experience gained by WINSCO engineers, not WINSCO branch offices or subsidiaries.',
     },
-    standards: {
+    standardsOverview: {
       eyebrow: 'Quality & Standards',
-      title: 'Recognized Technical Standards',
-      lede: 'Our inspection activities reference internationally recognized standards and specifications.',
-      colCode: 'Referenced Standard',
-      colContext: 'Application Context',
-      rows: [
-        { code: 'ASNT-NDT L1 / L2 / L3', name: 'ASNT-NDT Levels I, II & III', ctx: 'Personnel qualification & certification phases' },
-        { code: 'API', name: 'API Specifications', ctx: 'Inspection in accordance with API specifications' },
-        { code: 'API RP 7G', name: 'API RP 7G', ctx: 'Drilling & completion equipment inspection' },
-        { code: 'API DS-1', name: 'API DS-1', ctx: 'Drilling equipment inspection' },
-        { code: 'API NS-2', name: 'API NS-2', ctx: 'Inspection of drilling tubulars' },
-        { code: 'API 5CT', name: 'API 5CT', ctx: 'Tubing & casing (OCTG) inspection' },
-        { code: 'API 8A/8B/8C/7K/7L', name: 'API 8A · 8B · 8C · 7K · 7L', ctx: 'Handling & hoisting equipment' },
-        { code: 'OEM', name: 'OEM Standards', ctx: 'Handling & hoisting equipment: original equipment manufacturer requirements' },
+      title: 'Referenced Technical Standards',
+      lede: 'Our inspection practices follow recognized international frameworks. Full specifications and personnel qualification records are detailed on our Quality & Standards page.',
+      tags: [
+        'ASNT-NDT L1 / L2 / L3',
+        'API RP 7G',
+        'API DS-1',
+        'API NS-2',
+        'API 5CT',
+        'API 8A · 8B · 8C · 7K · 7L',
+        'OEM Standards',
       ],
+      linkLabel: 'Explore Quality & Standards',
     },
     cta: {
       title: 'Looking for Reliable Inspection Services?',
-      subtitle: 'Get in touch with our team to discuss your inspection and technical service requirements.',
+      subtitle:
+        'Get in touch with our team to discuss your inspection and technical service requirements.',
       buttonLabel: 'Contact WINSCO',
     },
   },
@@ -239,77 +267,101 @@ export const HOME_CONTENT: Record<Lang, HomeContent> = {
       },
       cards: [
         {
-          fragment: 'svc_staff',
           title: 'الكوادر',
           desc: 'مهندسو وفنيو تفتيش مؤهلون للعمليات الميدانية.',
           cta: 'استفسر',
         },
         {
-          fragment: 'svc_log',
           title: 'اللوجستيات',
           desc: 'دعم لوجستي لأنشطة التفتيش والخدمات الميدانية.',
           cta: 'استفسر',
         },
       ],
     },
-    catalogue: {
-      eyebrow: 'الجودة والمعايير',
-      title: 'الفهرس الفني للخدمات',
-      viewAll: 'عرض الفهرس الكامل',
+    capabilities: {
+      eyebrow: 'قدرات التفتيش الأساسية',
+      title: 'نظرة عامة على مجالات التفتيش',
+      lede: 'تُعد هذه المجالات الأربعة تخصصات مختارة ضمن نطاق خدمات وينسكو الفنية الأوسع الذي يشمل عشر فئات متخصصة، ويمكن استعراض القائمة الكاملة في صفحة خدماتنا.',
+      viewAll: 'استعراض جميع الخدمات العشر',
       items: [
-        { num: '01', title: 'Non-Destructive Testing (NDT)', fragment: 'ndt' },
-        { num: '02', title: 'Reception & Construction Monitoring', fragment: 'recept' },
-        { num: '03', title: 'Integrity & Inspection Engineering', fragment: 'integ' },
-        { num: '04', title: 'Laboratory Testing', fragment: 'lab' },
-        { num: '05', title: 'Third Party Mill Surveillance', fragment: 'mill' },
-        { num: '06', title: 'Rig Component Inspection Services', fragment: 'rig' },
-        { num: '07', title: 'Drilling & Completion Equipment Inspection', std: 'API RP 7G', fragment: 'drill' },
-        { num: '08', title: 'Tubing & Casing Inspection (OCTG)', std: 'API 5CT', fragment: 'octg' },
-        { num: '09', title: 'Handling & Hoisting Equipment', std: 'API 8A · 8B · 8C · 7K · 7L', fragment: 'hoist' },
-        { num: '10', title: 'Calibration & Verification of Measuring and Control Instruments', fragment: 'calib' },
+        {
+          title: 'Non-Destructive Testing (NDT)',
+          std: 'ASNT-NDT L1 · L2 · L3',
+          desc: 'فحوصات غير إتلافية للمعدات والمكونات بكوادر معتمدة من طرف ثالث.',
+          fragment: 'ndt',
+        },
+        {
+          title: 'Drilling & Completion Equipment Inspection',
+          std: 'API RP 7G · DS-1 · NS-2',
+          desc: 'فحص معدات الحفر والإكمال والأنابيب وفقًا لمواصفات الصناعة المعتمدة.',
+          fragment: 'drill',
+        },
+        {
+          title: 'Tubing & Casing Inspection (OCTG)',
+          std: 'API 5CT',
+          desc: 'فحص أنابيب الإنتاج والتغليف (OCTG) في الساحات ومواقع العمليات.',
+          fragment: 'octg',
+        },
+        {
+          title: 'Handling, Hoisting & Rig Components',
+          std: 'API 8A · 8B · 8C · 7K · 7L · OEM',
+          desc: 'فحص معدات المناولة والرفع ومكونات أجهزة الحفر، إلى جانب المعايرة والاختبارات المخبرية.',
+          fragment: 'hoist',
+        },
       ],
     },
-    credentials: {
+    trustPoints: {
       eyebrow: 'الخبرة والكفاءة',
       title: 'كوادر مؤهلة. ممارسة مجرّبة.',
-      lede: 'تكمن قوة وينسكو في خبرة مفتشيها ومؤهلاتهم المهنية.',
+      lede: 'ركائز أساسية تدعم كل مهمة تفتيش.',
+      linkLabel: 'عرض الجودة والمعايير',
       items: [
-        { num: '01', label: 'خبرة الفريق', prefix: 'خبرة في التفتيش تتراوح بين ', strong: '15 و25 عامًا' },
-        { num: '02', label: 'اعتماد الكوادر', prefix: 'مؤهلون ومعتمدون في جميع مراحل التفتيش وفق ', strong: 'مستويات ASNT-NDT I وII وIII' },
-        { num: '03', label: 'مواصفات API', prefix: 'يتم إجراء التفتيش ', strong: 'وفقًا لمواصفات API' },
-        { num: '04', label: 'معدات الحفر', prefix: 'مؤهلون لإجراء التفتيش وفق ', strong: 'API DS-1 و NS-2' },
-        { num: '05', label: 'الاستقلالية', prefix: 'شركة فحص واختبار مستقلة تمامًا، ', strong: 'دون تضارب في المصالح' },
-        { num: '06', label: 'الجاهزية', prefix: 'خدمة عالية الجودة، ', strong: 'على مدار 24 ساعة', suffix: '، بأحدث المعدات التقنية' },
+        {
+          num: '01',
+          label: 'خبرة الفريق',
+          prefix: 'خبرة في التفتيش تتراوح بين ',
+          strong: '15 و25 عامًا',
+        },
+        {
+          num: '02',
+          label: 'اعتماد طرف ثالث',
+          prefix: 'مؤهلون ومعتمدون في جميع مراحل التفتيش وفق ',
+          strong: 'مستويات ASNT-NDT I وII وIII',
+        },
+        {
+          num: '03',
+          label: 'الاستقلالية التامة',
+          prefix: 'شركة فحص واختبار مستقلة تمامًا، ',
+          strong: 'دون تضارب في المصالح',
+        },
       ],
     },
     international: {
       eyebrow: 'خبرة دولية',
       title: 'خبرة تتجاوز الحدود',
-      lede: 'ساهم مهندسونا في مشاريع وعمليات في عدة دول ومناطق.',
+      lede: 'دول شارك مهندسو وينسكو فيها في مشاريع حقول النفط مع شركات عالمية، وتُعرض هذه القائمة كخبرة مهنية للفريق وليست مواقع فروع للشركة.',
       regions: [
         { name: 'أفريقيا', countries: ['تونس', 'الجزائر', 'ليبيا', 'موريتانيا', 'مصر'] },
         { name: 'أوروبا', countries: ['فرنسا', 'إيطاليا', 'ألمانيا', 'بلجيكا', 'المملكة المتحدة'] },
         { name: 'آسيا', countries: ['الصين'] },
         { name: 'أمريكا', countries: ['المكسيك', 'الأرجنتين'] },
       ],
-      note: 'الدول التي عمل فيها مهندسو وينسكو مع شركات حول العالم. تُعرض هذه القائمة كخبرة مهنية وليست مواقع فروع.',
+      note: 'الدول المدرجة تمثل خبرة مهنية سابقة لمهندسي وينسكو في مشاريع دولية، وليست فروعًا أو مكاتب تابعة للشركة.',
     },
-    standards: {
+    standardsOverview: {
       eyebrow: 'الجودة والمعايير',
       title: 'معايير فنية معتمدة',
-      lede: 'تستند أنشطة التفتيش لدينا إلى معايير ومواصفات معترف بها دوليًا.',
-      colCode: 'المعيار المرجعي',
-      colContext: 'سياق التطبيق',
-      rows: [
-        { code: 'ASNT-NDT L1 / L2 / L3', name: 'ASNT-NDT Levels I, II & III', ctx: 'Personnel qualification & certification phases' },
-        { code: 'API', name: 'API Specifications', ctx: 'Inspection in accordance with API specifications' },
-        { code: 'API RP 7G', name: 'API RP 7G', ctx: 'Drilling & completion equipment inspection' },
-        { code: 'API DS-1', name: 'API DS-1', ctx: 'Drilling equipment inspection' },
-        { code: 'API NS-2', name: 'API NS-2', ctx: 'Inspection of drilling tubulars' },
-        { code: 'API 5CT', name: 'API 5CT', ctx: 'Tubing & casing (OCTG) inspection' },
-        { code: 'API 8A/8B/8C/7K/7L', name: 'API 8A · 8B · 8C · 7K · 7L', ctx: 'Handling & hoisting equipment' },
-        { code: 'OEM', name: 'OEM Standards', ctx: 'Handling & hoisting equipment: original equipment manufacturer requirements' },
+      lede: 'تستند ممارسات التفتيش لدينا إلى أطر ومواصفات دولية معتمدة، وتتوفر التفاصيل الكاملة وسجلات تأهيل الكوادر في صفحة الجودة والمعايير.',
+      tags: [
+        'ASNT-NDT L1 / L2 / L3',
+        'API RP 7G',
+        'API DS-1',
+        'API NS-2',
+        'API 5CT',
+        'API 8A · 8B · 8C · 7K · 7L',
+        'OEM Standards',
       ],
+      linkLabel: 'استعراض الجودة والمعايير',
     },
     cta: {
       title: 'هل تبحث عن خدمات تفتيش موثوقة؟',

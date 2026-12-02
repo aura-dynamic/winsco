@@ -32,6 +32,7 @@ $space-7: 7rem;
 
 // Layout & motion
 $container: 1200px;
+$header-height: 77px; // 76px .header-inner + 1px .site-header border-bottom
 $radius: 2px;
 $transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
 

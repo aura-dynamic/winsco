@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../../core/seo/seo.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { CONTACT_CONTENT } from '../../../i18n/contact.data';
+import { ChannelIconComponent } from '../../../shared/components/channel-icon/channel-icon.component';
 import { EnquiryService } from '../services/enquiry.service';
 
 export type FormState = 'idle' | 'submitting' | 'success' | 'error';
@@ -12,7 +13,7 @@ export type ErrorKind = 'none' | 'not_configured' | 'api_error';
 @Component({
   selector: 'app-contact-page',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, ChannelIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page-hero">
@@ -38,6 +39,21 @@ export type ErrorKind = 'none' | 'not_configured' | 'api_error';
               <div>
                 <strong>{{ c().info.telLabel }}</strong>
                 <a href="tel:+218911111017" dir="ltr">+218 91 111 10 17</a>
+              </div>
+            </li>
+            <li>
+              <app-channel-icon name="whatsapp" />
+              <div>
+                <strong>{{ c().info.whatsappLabel }}</strong>
+                <a
+                  href="https://wa.me/218915006777"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  [attr.aria-label]="c().info.whatsappAria"
+                >
+                  +218 91 500 6777
+                </a>
               </div>
             </li>
             <li>
@@ -71,7 +87,6 @@ export type ErrorKind = 'none' | 'not_configured' | 'api_error';
               </div>
             </li>
           </ul>
-          <p class="contact-alt">{{ c().info.whatsappNote }}</p>
         </aside>
 
         <div>
